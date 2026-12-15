@@ -103,3 +103,11 @@
 - 自动布线作业 autoroute-1 完成：1320 tracks / 171 vias；DRC 32 条（23 spacing + 9 未连接）。
 - 重新摆放消除重叠后 spacing 降至 11，清线并重启 autoroute-2。
 - 仍未完成：四层铺铜、天线禁铜区、阻抗线宽、成对布线与对称性检查、DRC 清零、制造导出。
+---
+
+## 2026-12-16 02:05 · 阶段 D/E 进展
+
+- autoroute-2 完成：1376 tracks / 178 vias；DRC = 250 spacing + 6 未连接（布线后间距合规性不足）。
+- 已导出：Gerber zip、钻孔(在 zip 内)、SMT 坐标、PCB/原理图 BOM、PCB 网表、PCB PDF 预览。
+- 结论：**未达制造放行条件**（DRC 未清零、无铺铜、无天线禁铜、无阻抗求解）。
+- 新增 `reports/acceptance.md` 验收报告。
