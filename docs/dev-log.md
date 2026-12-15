@@ -118,3 +118,12 @@
 - 通过 pcb_PrimitivePour.create 创建 8 块覆铜：GND_TOP(L1)、GND_L2(内层1)、GND_L3(内层2)、GND_BOT(L4)，以及 L3 电源分区 PWR_3V3D_L3 / PWR_SYS_L3 / PWR_3V3A_L3 / PWR_AMP_L3；逐块 rebuildCopperRegion 后 4 块产生填充。
 - 现存 DRC：250 条（244 spacing + 6 未连接），仍不满足制造放行。
 - 下一轮：切换到 'JLCPCB Capability(Multiple Layers Board)' 规则集、重新布线消除 spacing 违规、补天线禁铜区与阻抗求解。
+
+---
+
+## 2026-12-16 · 规则集切换尝试（未成功）
+
+- 现有规则集：\JLCPCB Capability(Two Layers Board)\（当前生效）；系统提供 \JLCPCB Capability(Multiple Layers Board)\ 等 6 套。
+- 尝试：\overwriteCurrentRuleConfiguration(getRuleConfiguration('...Multiple Layers Board').config)\ 返回 undefined 且不生效；\saveRuleConfiguration\ 返回 false；\setAsDefaultRuleConfiguration\ 返回 false。系统规则集不允许通过 CLI 覆写，需在编辑器界面操作或另建自定义规则。
+- DRC 仍为 250 条（244 spacing + 6 未连接）；实测 Track/Track 间距 0.176–0.306 mm 而规则要求 0.40157 mm。
+- 结论：需要在编辑器界面切换为四层规则集后重跑布线，或按 0.4 mm 间距要求重布。
