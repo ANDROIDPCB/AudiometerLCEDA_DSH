@@ -111,3 +111,10 @@
 - 已导出：Gerber zip、钻孔(在 zip 内)、SMT 坐标、PCB/原理图 BOM、PCB 网表、PCB PDF 预览。
 - 结论：**未达制造放行条件**（DRC 未清零、无铺铜、无天线禁铜、无阻抗求解）。
 - 新增 `reports/acceptance.md` 验收报告。
+---
+
+## 2026-12-16 · 四层铺铜
+
+- 通过 pcb_PrimitivePour.create 创建 8 块覆铜：GND_TOP(L1)、GND_L2(内层1)、GND_L3(内层2)、GND_BOT(L4)，以及 L3 电源分区 PWR_3V3D_L3 / PWR_SYS_L3 / PWR_3V3A_L3 / PWR_AMP_L3；逐块 rebuildCopperRegion 后 4 块产生填充。
+- 现存 DRC：250 条（244 spacing + 6 未连接），仍不满足制造放行。
+- 下一轮：切换到 'JLCPCB Capability(Multiple Layers Board)' 规则集、重新布线消除 spacing 违规、补天线禁铜区与阻抗求解。
