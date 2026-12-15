@@ -1,0 +1,131 @@
+{
+ "module": "ESP32-S3-WROOM-1-N8R8",
+ "pins": [
+  {
+   "gpio": "GPIO4",
+   "modulePad": 4,
+   "net": "RESP_KEY",
+   "direction": "in",
+   "note": "受试者应答 (active-low, 外接10k上拉)"
+  },
+  {
+   "gpio": "GPIO5",
+   "modulePad": 5,
+   "net": "BCLK_MCU",
+   "direction": "out",
+   "note": "I2S BCLK 3.072MHz (经33Ω到I2S_BCLK)"
+  },
+  {
+   "gpio": "GPIO6",
+   "modulePad": 6,
+   "net": "LRCK_MCU",
+   "direction": "out",
+   "note": "I2S LRCK 48kHz (经33Ω到I2S_LRCK)"
+  },
+  {
+   "gpio": "GPIO7",
+   "modulePad": 7,
+   "net": "DOUT_MCU",
+   "direction": "out",
+   "note": "I2S DOUT (经33Ω到I2S_DOUT)"
+  },
+  {
+   "gpio": "GPIO8",
+   "modulePad": 12,
+   "net": "AMP_EN_L",
+   "direction": "out",
+   "note": "左功放 SHUTDOWN# (高=使能, 100k下拉默认关断)"
+  },
+  {
+   "gpio": "GPIO9",
+   "modulePad": 17,
+   "net": "LED_STAT",
+   "direction": "out",
+   "note": "状态 LED (高=亮)"
+  },
+  {
+   "gpio": "GPIO10",
+   "modulePad": 18,
+   "net": "BAT_SENSE",
+   "direction": "in",
+   "note": "电池采样预留 (ADC1_CH9)，V1 仅测试点"
+  },
+  {
+   "gpio": "GPIO11",
+   "modulePad": 19,
+   "net": "I2C_SDA",
+   "direction": "io",
+   "note": "ES8388 I2C SDA (4.7k上拉到3V3_D)"
+  },
+  {
+   "gpio": "GPIO12",
+   "modulePad": 20,
+   "net": "I2C_SCL",
+   "direction": "out",
+   "note": "ES8388 I2C SCL (4.7k上拉到3V3_D)"
+  },
+  {
+   "gpio": "GPIO13",
+   "modulePad": 21,
+   "net": "MCLK_MCU",
+   "direction": "out",
+   "note": "I2S MCLK 12.288MHz (经33Ω到I2S_MCLK)"
+  },
+  {
+   "gpio": "GPIO14",
+   "modulePad": 22,
+   "net": "AMP_EN_R",
+   "direction": "out",
+   "note": "右功放 SHUTDOWN# (高=使能, 100k下拉默认关断)"
+  },
+  {
+   "gpio": "GPIO15",
+   "modulePad": 8,
+   "net": "VBUS_SENSE",
+   "direction": "in",
+   "note": "USB 5V 经 47k/68k 分压 → 2.96V (高=USB已插入)"
+  },
+  {
+   "gpio": "GPIO19",
+   "modulePad": 13,
+   "net": "USB_DM",
+   "direction": "io",
+   "note": "原生 USB D-"
+  },
+  {
+   "gpio": "GPIO20",
+   "modulePad": 14,
+   "net": "USB_DP",
+   "direction": "io",
+   "note": "原生 USB D+"
+  },
+  {
+   "gpio": "GPIO0",
+   "modulePad": 27,
+   "net": "BOOT",
+   "direction": "in",
+   "note": "下载模式 (10k上拉, BOOT键到GND)"
+  },
+  {
+   "gpio": "EN",
+   "modulePad": 3,
+   "net": "EN",
+   "direction": "in",
+   "note": "模组使能 (10k上拉 + 1uF + RESET键)"
+  },
+  {
+   "gpio": "GPIO43/TXD0",
+   "modulePad": 37,
+   "net": "U0TX",
+   "direction": "out",
+   "note": "UART0 TX 调试测试点"
+  },
+  {
+   "gpio": "GPIO44/RXD0",
+   "modulePad": 36,
+   "net": "U0RX",
+   "direction": "in",
+   "note": "UART0 RX 调试测试点"
+  }
+ ]
+}

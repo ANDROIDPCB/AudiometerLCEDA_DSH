@@ -1,0 +1,127 @@
+Ref,Page,Value,LCSC,MPN/Description,Qty,Source
+J1,P1,USB-C-16P,C165948,"USB Type-C 16P 母座",1,LCEDA lib_Device
+R1,P1,5.1k,C25905,"CC1 下拉(Rd)",1,LCEDA lib_Device
+R2,P1,5.1k,C25905,"CC2 下拉(Rd)",1,LCEDA lib_Device
+F1,P1,0.75A PTC,C20987,"VBUS 自恢复保险丝",1,LCEDA lib_Device
+U1,P1,BQ24074RGTR,C54313,"单节锂电充电+电源路径",1,LCEDA lib_Device
+R3,P1,3.24k,C11457,"输入限流 500mA",1,LCEDA lib_Device
+R4,P1,1.78k,C113478,"充电电流 500mA",1,LCEDA lib_Device
+R5,P1,30k,C25776,"安全定时器 4h",1,LCEDA lib_Device
+R6,P1,10k,C25744,"TS 固定 25℃ 模拟",1,LCEDA lib_Device
+C1,P1,4.7uF,C16210,"充电器输入电容",1,LCEDA lib_Device
+C2,P1,4.7uF,C16210,"充电器输出电容",1,LCEDA lib_Device
+C3,P1,10uF,C19702,"SYS 体电容",1,LCEDA lib_Device
+R7,P1,1k,C11702,"充电指示限流",1,LCEDA lib_Device
+D1,P1,RED LED,C2286,"充电指示 LED",1,LCEDA lib_Device
+J2,P1,B2B-PH-K-S,C20504437,"锂电池座 2P (1=BAT 2=GND)",1,LCEDA lib_Device
+SW1,P1,SK-12D07-VG4,C2818299,"电源滑动开关",1,LCEDA lib_Device
+U2,P1,TPS63070RNMT,C964639,"3.3V 同步升降压 2A",1,LCEDA lib_Device
+L1,P1,1.5uH,C42099,"BUCK 电感 4A",1,LCEDA lib_Device
+C4,P1,100nF,C1525,"VAUX 电容",1,LCEDA lib_Device
+R8,P1,316k 1%,C25777,"FB 上分压 (Vout=3.33V)",1,LCEDA lib_Device
+R9,P1,100k 1%,C25741,"FB 下分压",1,LCEDA lib_Device
+C5,P1,10uF,C19702,"BUCK 输入电容",1,LCEDA lib_Device
+C6,P1,10uF,C19702,"BUCK 输入电容",1,LCEDA lib_Device
+C7,P1,22uF,C159801,"BUCK 输出电容",1,LCEDA lib_Device
+C8,P1,22uF,C159801,"BUCK 输出电容",1,LCEDA lib_Device
+FB1,P1,BLM18PG121SH1D,C71635,"3V3_A 磁珠滤波",1,LCEDA lib_Device
+C9,P1,10uF,C19702,"3V3_A 储能",1,LCEDA lib_Device
+C10,P1,100nF,C1525,"3V3_A 高频去耦",1,LCEDA lib_Device
+FB2,P1,BLM18PG121SH1D,C71635,"AMP 电源滤波",1,LCEDA lib_Device
+C11,P1,10uF,C19702,"AMP 储能",1,LCEDA lib_Device
+C12,P1,100nF,C1525,"AMP 高频去耦",1,LCEDA lib_Device
+R10,P1,47k,C25792,"VBUS 分压上",1,LCEDA lib_Device
+R11,P1,68k,C36871,"VBUS 分压下 (5V→2.96V)",1,LCEDA lib_Device
+C13,P1,100nF,C1525,"VBUS_SENSE 滤波",1,LCEDA lib_Device
+U3,P2,ESP32-S3-WROOM-1-N8R8,C2913201,"主控 Wi-Fi 模组",1,LCEDA lib_Device
+C14,P2,10uF,C19702,"模组 3V3 去耦",1,LCEDA lib_Device
+C15,P2,100nF,C1525,"模组 3V3 去耦",1,LCEDA lib_Device
+R12,P2,10k,C25744,"EN 上拉",1,LCEDA lib_Device
+C16,P2,1uF,C52923,"EN RC 延时",1,LCEDA lib_Device
+SW2,P2,TS-1187A,C2885180,"RESET 按键",1,LCEDA lib_Device
+SW3,P2,TS-1187A,C2885180,"BOOT 按键",1,LCEDA lib_Device
+R13,P2,10k,C25744,"GPIO0 上拉",1,LCEDA lib_Device
+R14,P2,33Ω,C25105,"I2S MCLK 源端串阻",1,LCEDA lib_Device
+R15,P2,33Ω,C25105,"I2S BCLK 源端串阻",1,LCEDA lib_Device
+R16,P2,33Ω,C25105,"I2S LRCK 源端串阻",1,LCEDA lib_Device
+R17,P2,33Ω,C25105,"I2S DOUT 源端串阻",1,LCEDA lib_Device
+U4,P2,USBLC6-2SC6,C2687116,"USB D+/D- ESD",1,LCEDA lib_Device
+R18,P2,1k,C11702,"状态 LED 限流",1,LCEDA lib_Device
+D2,P2,RED LED,C2286,"状态指示 LED",1,LCEDA lib_Device
+U5,P3,ES8388,C365736,"用户锁定音频 CODEC",1,LCEDA lib_Device
+C17,P3,100nF,C1525,"DVDD 去耦",1,LCEDA lib_Device
+C18,P3,1uF,C52923,"DVDD 去耦",1,LCEDA lib_Device
+C19,P3,100nF,C1525,"PVDD 去耦",1,LCEDA lib_Device
+C20,P3,1uF,C52923,"PVDD 去耦",1,LCEDA lib_Device
+C21,P3,100nF,C1525,"AVDD 去耦",1,LCEDA lib_Device
+C22,P3,1uF,C52923,"AVDD 去耦",1,LCEDA lib_Device
+C23,P3,100nF,C1525,"HPVDD 去耦",1,LCEDA lib_Device
+C24,P3,1uF,C52923,"HPVDD 去耦",1,LCEDA lib_Device
+C25,P3,10uF,C19702,"HPVDD 储能",1,LCEDA lib_Device
+C26,P3,4.7uF,C16210,"VREF 去耦",1,LCEDA lib_Device
+C27,P3,4.7uF,C16210,"VMID 去耦",1,LCEDA lib_Device
+C28,P3,4.7uF,C16210,"ADCVREF 去耦",1,LCEDA lib_Device
+R19,P3,4.7k,C25900,"I2C SDA 上拉",1,LCEDA lib_Device
+R20,P3,4.7k,C25900,"I2C SCL 上拉",1,LCEDA lib_Device
+U6,P4,TPA6203A1DGNR,C202146,"左声道 BTL 功放",1,LCEDA lib_Device
+U7,P4,TPA6203A1DGNR,C202146,"右声道 BTL 功放",1,LCEDA lib_Device
+C29,P4,1uF,C52923,"左声道输入隔直",1,LCEDA lib_Device
+C30,P4,1uF,C52923,"左声道参考支路隔直",1,LCEDA lib_Device
+C31,P4,1uF,C52923,"右声道输入隔直",1,LCEDA lib_Device
+C32,P4,1uF,C52923,"右声道参考支路隔直",1,LCEDA lib_Device
+R21,P4,20k 0.1%,C5123584,"左声道输入电阻",1,LCEDA lib_Device
+R22,P4,20k 0.1%,C5123584,"左声道参考支路电阻",1,LCEDA lib_Device
+R23,P4,10k 0.1%,C5123581,"左声道反馈 (VO+→IN-)",1,LCEDA lib_Device
+R24,P4,10k 0.1%,C5123581,"左声道反馈 (VO-→IN+)",1,LCEDA lib_Device
+R25,P4,20k 0.1%,C5123584,"右声道输入电阻",1,LCEDA lib_Device
+R26,P4,20k 0.1%,C5123584,"右声道参考支路电阻",1,LCEDA lib_Device
+R27,P4,10k 0.1%,C5123581,"右声道反馈 (VO+→IN-)",1,LCEDA lib_Device
+R28,P4,10k 0.1%,C5123581,"右声道反馈 (VO-→IN+)",1,LCEDA lib_Device
+C33,P4,220nF,C16772,"左声道 BYPASS 电容",1,LCEDA lib_Device
+C34,P4,220nF,C16772,"右声道 BYPASS 电容",1,LCEDA lib_Device
+C35,P4,100nF,C1525,"左功放 VDD 去耦",1,LCEDA lib_Device
+C36,P4,1uF,C52923,"左功放 VDD 去耦",1,LCEDA lib_Device
+C37,P4,10uF,C19702,"左功放 VDD 储能",1,LCEDA lib_Device
+C38,P4,100nF,C1525,"右功放 VDD 去耦",1,LCEDA lib_Device
+C39,P4,1uF,C52923,"右功放 VDD 去耦",1,LCEDA lib_Device
+C40,P4,10uF,C19702,"右功放 VDD 储能",1,LCEDA lib_Device
+R29,P4,1k,C11702,"左功放 EN 串阻",1,LCEDA lib_Device
+R30,P4,100k,C25741,"左功放 EN 下拉(默认关断)",1,LCEDA lib_Device
+R31,P4,1k,C11702,"右功放 EN 串阻",1,LCEDA lib_Device
+R32,P4,100k,C25741,"右功放 EN 下拉(默认关断)",1,LCEDA lib_Device
+R33,P4,0Ω,C17168,"左 VO+ 串联隔离位",1,LCEDA lib_Device
+R34,P4,0Ω,C17168,"左 VO- 串联隔离位",1,LCEDA lib_Device
+R35,P4,0Ω,C17168,"右 VO+ 串联隔离位",1,LCEDA lib_Device
+R36,P4,0Ω,C17168,"右 VO- 串联隔离位",1,LCEDA lib_Device
+J3,P4,PJ-612-6A,C145803,"左耳 6.35mm 绝缘插座 (1=Tip 3=Sleeve, 待实测核验)",1,LCEDA lib_Device
+J4,P4,PJ-612-6A,C145803,"右耳 6.35mm 绝缘插座 (1=Tip 3=Sleeve, 待实测核验)",1,LCEDA lib_Device
+SW4,P5,TS-1187A,C2885180,"受试者应答按键",1,LCEDA lib_Device
+R37,P5,10k,C25744,"应答上拉",1,LCEDA lib_Device
+R38,P5,100Ω,C25076,"应答串阻",1,LCEDA lib_Device
+C41,P5,10nF,C318577,"应答 RC 滤波",1,LCEDA lib_Device
+J5,P5,B2B-PH-K-S,C20504437,"外接应答器接口 (无源干接点)",1,LCEDA lib_Device
+TP1,P1,TP,C492400,"VBUS 输入",1,LCEDA lib_Device
+TP2,P1,TP,C492400,"电池电压",1,LCEDA lib_Device
+TP3,P1,TP,C492400,"充电器系统输出",1,LCEDA lib_Device
+TP4,P1,TP,C492400,"数字 3.3V",1,LCEDA lib_Device
+TP5,P1,TP,C492400,"模拟 3.3V",1,LCEDA lib_Device
+TP6,P1,TP,C492400,"功放供电",1,LCEDA lib_Device
+TP7,P4,TP,C492400,"左功放使能",1,LCEDA lib_Device
+TP8,P4,TP,C492400,"右功放使能",1,LCEDA lib_Device
+TP9,P4,TP,C492400,"左耳 VO+",1,LCEDA lib_Device
+TP10,P4,TP,C492400,"左耳 VO-",1,LCEDA lib_Device
+TP11,P4,TP,C492400,"右耳 VO+",1,LCEDA lib_Device
+TP12,P4,TP,C492400,"右耳 VO-",1,LCEDA lib_Device
+TP13,P2,TP,C492400,"模组 EN",1,LCEDA lib_Device
+TP14,P2,TP,C492400,"UART0 TX",1,LCEDA lib_Device
+TP15,P2,TP,C492400,"UART0 RX",1,LCEDA lib_Device
+TP16,P2,TP,C492400,"电池采样预留(ADC1_CH9, V1 仅测试点)",1,LCEDA lib_Device
+TP17,P3,TP,C492400,"I2S MCLK 12.288MHz",1,LCEDA lib_Device
+TP18,P3,TP,C492400,"I2S BCLK 3.072MHz",1,LCEDA lib_Device
+TP19,P3,TP,C492400,"I2S LRCK 48kHz",1,LCEDA lib_Device
+TP20,P3,TP,C492400,"I2S 数据",1,LCEDA lib_Device
+TP21,P3,TP,C492400,"ES8388 LOUT1",1,LCEDA lib_Device
+TP22,P3,TP,C492400,"ES8388 ROUT1",1,LCEDA lib_Device
+TP23,P5,TP,C492400,"应答节点",1,LCEDA lib_Device
+TP24,P1,TP,C492400,"GND",1,LCEDA lib_Device
+TP25,P5,TP,C492400,"GND",1,LCEDA lib_Device

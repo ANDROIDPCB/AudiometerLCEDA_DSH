@@ -1,0 +1,132 @@
+{
+  "name": "AudiometerLCEDA",
+  "owner_uuid": "0819f05c4eef4c71ace90d822a990e87",
+  "creator_uuid": "0819f05c4eef4c71ace90d822a990e87",
+  "created_at": "2026-12-15 23:30:36",
+  "updated_at": "2026-12-15 23:30:36",
+  "modifier_uuid": "0819f05c4eef4c71ace90d822a990e87",
+  "content": "便携式听损检测设备 AudioMeter-LCEDA（ESP32-S3 无线上位机 + ES8388 + 2×TPA6203A1 + 双6.35mm浮地BTL接口）",
+  "archive": false,
+  "cbb_project": 0,
+  "thumb": "",
+  "ticket": 1,
+  "g_ticket": 1,
+  "boards": [],
+  "block_symbol_attrs_groups": {},
+  "default_sheet": "935b9ce396729881",
+  "branch_uuid": "",
+  "pcb_count": 0,
+  "format": "folder",
+  "profile": {
+    "boards": {
+      "df10e51783f22a44": {
+        "uuid": "df10e51783f22a44",
+        "title": "Board1",
+        "zIndex": 5
+      }
+    },
+    "schematics": {
+      "63727dd79b55c163": {
+        "uuid": "63727dd79b55c163",
+        "name": "Audiometer-HW",
+        "board": "df10e51783f22a44",
+        "source": "",
+        "version": "1797349332568",
+        "updateTime": 1797349332568
+      }
+    },
+    "sheets": {
+      "4957c52a60141c01": {
+        "uuid": "4957c52a60141c01",
+        "title": "POWER",
+        "schematic_uuid": "63727dd79b55c163",
+        "zIndex": 11,
+        "source": "",
+        "version": "1797349300425",
+        "updateTime": 1797349300425
+      },
+      "67575833e61cfd38": {
+        "uuid": "67575833e61cfd38",
+        "title": "MCU_USB",
+        "schematic_uuid": "63727dd79b55c163",
+        "zIndex": 12,
+        "source": "",
+        "version": "1797349309728",
+        "updateTime": 1797349309728
+      },
+      "53a0b20cbe57dcf1": {
+        "uuid": "53a0b20cbe57dcf1",
+        "title": "AUDIO_CODEC",
+        "schematic_uuid": "63727dd79b55c163",
+        "zIndex": 13,
+        "source": "",
+        "version": "1797349317245",
+        "updateTime": 1797349317245
+      },
+      "8fc6060f05699024": {
+        "uuid": "8fc6060f05699024",
+        "title": "AUDIO_DRIVER_JACKS",
+        "schematic_uuid": "63727dd79b55c163",
+        "zIndex": 14,
+        "source": "",
+        "version": "1797349329076",
+        "updateTime": 1797349329076
+      },
+      "8b828741f9ab69cc": {
+        "uuid": "8b828741f9ab69cc",
+        "title": "RESPONSE_DEBUG",
+        "schematic_uuid": "63727dd79b55c163",
+        "zIndex": 15,
+        "source": "",
+        "version": "1797349332568",
+        "updateTime": 1797349332568
+      }
+    },
+    "pcbs": {
+      "34386f2e2a94fe27": {
+        "uuid": "34386f2e2a94fe27",
+        "title": "Audiometer-PCB",
+        "board": "df10e51783f22a44",
+        "parent_uuid": "",
+        "source": "",
+        "version": "1797349015305",
+        "updateTime": 1797349015305
+      }
+    },
+    "panels": {
+      "89082fccc547a4d1": {
+        "uuid": "89082fccc547a4d1",
+        "title": "Panel1",
+        "zIndex": null
+      }
+    },
+    "blockSymbols": {},
+    "owner": {
+      "uuid": "0819f05c4eef4c71ace90d822a990e87"
+    },
+    "simSchematics": {},
+    "simulations": {}
+  },
+  "config": {
+    "defaultSheet": "935b9ce396729881",
+    "settings": {
+      "UNIVERSAL": {
+        "dataType": "UNIVERSAL",
+        "data": {
+          "allowLibRename": true,
+          "defaultNetName": true,
+          "wireMultipleNet": true,
+          "netFlagCrossLayerConnection": true,
+          "netLabelCrossPageConnection": true,
+          "busGenerateNetClass": true,
+          "relevanceDisplayRow": "SINGLE",
+          "relevanceBelongSchPage": "NAME",
+          "relevanceLocation": "ZONE",
+          "multipartCrossLayer": true,
+          "nonElectronicAddIntoBom": false,
+          "nonElectronicUpdatePcb": false
+        }
+      }
+    }
+  }
+}
