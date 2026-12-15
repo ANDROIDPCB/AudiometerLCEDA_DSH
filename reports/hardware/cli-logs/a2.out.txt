@@ -1,0 +1,2 @@
+
+{"ok":true,"value":{"opened":true,"ready":true,"cur":{"itemType":"Project","uuid":"78ec4f757d0261f244acc090c71e9dd756f7a8f712be1a0c12bd524352aa8fb6","friendlyName":"AudiometerStageA-Probe","name":"/AudiometerStageA-Probe","teamUuid":"D:\\Program File\\Jlc EDA\\LCEDA\\projects","description":"Stage A CLI capability probe (temporary, disposable)","data":[]},"boards0":[],"sch0":[],"pcb0":[]},"logs":[],"durationMs":337}

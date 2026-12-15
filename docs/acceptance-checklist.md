@@ -20,14 +20,14 @@
 |---|---|---|---|---|
 | A-01 | CLI 探测 | 检测到 lceda-pro ≥ v4.1.70，`doctor` connected | PASS | `reports/hardware/cli-environment.md` |
 | A-02 | 官方 Skill | 完整阅读本机 easyeda-cli Skill 并按本机 `--help`/`doc` 复核 | PASS | 日志 |
-| A-03 | 新建并保存原理图 | 临时工程中创建页面、放置器件、保存落盘 | NOT_RUN | — |
-| A-04 | 查询/放置器件 | 通过真实库查询并放置（含 LCSC 料号） | NOT_RUN | — |
-| A-05 | 创建电气网络 | 导线 + 网络标签，回读网络 | NOT_RUN | — |
-| A-06 | PCB 布局与布线 | 放置到 PCB、布线（track）成功 | NOT_RUN | — |
-| A-07 | 铜皮创建与重建 | 铜皮多边形创建、refill 成功并读回 | NOT_RUN | — |
-| A-08 | 原生设计检查 | ERC/DRC 可调用且返回结果 | NOT_RUN | — |
-| A-09 | 导出网表与制造文件 | 网表、BOM、Gerber、钻孔、坐标导出成功 | NOT_RUN | — |
-| A-10 | 重开工程读回 | 关闭会话重开后对象仍在 | NOT_RUN | — |
+| A-03 | 新建并保存原理图 | 临时工程中创建页面、放置器件、保存落盘 | PASS | `reports/hardware/stage-a-cli-verification.md` |
+| A-04 | 查询/放置器件 | 通过真实库查询并放置（含 LCSC 料号） | PASS | 同上 §2 |
+| A-05 | 创建电气网络 | 导线 + 网络标签，回读网络 | PASS | 同上 §3 |
+| A-06 | PCB 布局与布线 | 放置到 PCB、布线（track）成功 | PASS | 同上 §4 |
+| A-07 | 铜皮创建与重建 | 铜皮多边形创建、refill 成功并读回 | PASS | 同上 §4（需 net 连接点，否则孤岛被删） |
+| A-08 | 原生设计检查 | ERC/DRC 可调用且返回结果 | PASS | 同上 §5 |
+| A-09 | 导出网表与制造文件 | 网表、BOM、Gerber、钻孔、坐标导出成功 | PASS | `reports/hardware/stage-a-probe-export/` |
+| A-10 | 重开工程读回 | 关闭会话重开后对象仍在 | PASS | 同上 §7 |
 
 ## 2. 阶段 B：方案与器件选型
 

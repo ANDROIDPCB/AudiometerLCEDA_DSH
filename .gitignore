@@ -99,3 +99,4 @@ reports/hardware/**/raw_cache/
 *.zip
 !hardware/manufacturing/**/*.zip
 !hardware/manufacturing/**/*.7z
+!reports/**/*.zip

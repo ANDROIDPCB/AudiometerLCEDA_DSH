@@ -1,0 +1,2 @@
+
+{"ok":true,"value":{"wireGnd":{"ok":true,"value":{"primitiveId":"92dc2e47def37a6d","net":"GND"}},"labelGnd":{"ok":true,"value":{"primitiveId":"5b6faf79d8d36c97","net":"GND"}},"persist":{"ok":true,"value":{"waitedMs":629,"pendingDocs":[]}},"docsConsistent":{"ok":true,"timeout":false,"startTime":1797347647707,"endTime":1797347647717}},"logs":[],"durationMs":2155}

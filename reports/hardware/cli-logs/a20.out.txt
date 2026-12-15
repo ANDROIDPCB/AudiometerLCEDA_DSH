@@ -1,0 +1,2 @@
+
+{"ok":true,"value":{"ercBool":true,"ercVerbose":[{"type":"warn"},{"type":"warn"},{"type":"warn"},{"type":"warn"},{"type":"warn"},{"type":"warn"}],"pcbPdf":{"name":"probe_pcb_pdf.pdf","size":274514,"saved":true},"pcbNetlist2":{"name":"Protel2.enet","size":7526}},"logs":[],"durationMs":2019}

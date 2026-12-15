@@ -1,0 +1,2 @@
+
+{"ok":true,"value":{"openDoc":"32a99b30d652ad0d@78ec4f757d0261f244acc090c71e9dd756f7a8f712be1a0c12bd524352aa8fb6","docReady":true,"curDoc":"n/a","importBySch":true,"importByPcb":true,"components":[{"id":"0605eb44dba10e02","des":"U1","x":89.29599999999999,"y":-286.143399999997,"layer":1}],"save":true},"logs":[],"durationMs":5142}

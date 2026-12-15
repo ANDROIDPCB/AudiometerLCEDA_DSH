@@ -47,3 +47,30 @@
 - 临时工程：创建并保存 → 器件查询/放置 → 网络 → PCB 线/过孔/铜皮 → 重铺 → DRC → 网表/制造导出 → 重开读回。
 
 ---
+
+## 2026-12-15 · 阶段 A：临时工程全流程实测（完成）
+
+**临时工程**：`AudiometerStageA-Probe`（CLI headless 会话，非交付工程，不纳入本仓库）
+
+**实测通过的完整链路**（每条均记录真实返回，详见 `reports/hardware/stage-a-cli-verification.md`）：
+1. `dmt_Project.createProject(..., 'eprj3')` 新建文件夹式工程 → `openProject` → `dmt_Board.createBoard()` 自动成对创建 Schematic1/PCB1 → 磁盘确认 `.esch2/.epcb2/.epan2` 真实生成；
+2. `lib_Device.getByLcscIds('C365736')` 命中 **ES8388**（QFN-28-EP 4×4，Extended Part）；`search` 命中 ESP32-S3-WROOM-1-N8R8（C2913201，SMD 25.5×18）与 TPA6203A1DGNR（C202146，MSOP-8-EP）；
+3. `sch_SourcePrimitiveComponent.add` 放置 ES8388 → `get` 回读 29 引脚 + 属性；`sch_SourcePin.getGeometry` 回读引脚绝对坐标；
+4. `sch_SourcePrimitiveWire.add` + `sch_SourcePrimitiveAttribute.addNetLabel` 建立 3V3_D / GND 网络 → `waitForPersistReady` 落盘 → 网表导出为 Protel2 文本；
+5. PCB：`pcb_Document.importChanges(schUuid)` → 器件入板；板框折线（层 11）、走线（layer 1）、过孔、覆铜 `pcb_PrimitivePour.create('GND',1,...,'solid',false,...)`；
+6. 铜皮：**`rebuildCopperRegion()` 实例方法**成功生成填充并读回 `poured fills=1`；发现「无网络连接点时孤岛被删 → 空填充」的真实行为；
+7. 原生检查：`pcb_Drc.check` + `getDrcResult` 返回逐条违规（9 条）；`sch_Drc.check`（非严格）返回 true，明细模式返回 warn 数组；
+8. 导出：Gerber zip、BOM、PCB 网表、SMT 坐标、PCB PDF、原理图 PNG 全部经 `saveFileToFileSystem` 真实落盘（见 `reports/hardware/stage-a-probe-export/`）；
+9. 关闭会话后 `open --path` 重开工程，所有对象读回正常（器件/走线/过孔/铜皮/填充/板框/工程树）。
+
+**踩过的坑（已记录）**
+- PowerShell 不能直接捕获 stdout → 统一 `Start-Process -RedirectStandardOutput`；
+- 含空格路径必须整段加引号（`--path "D:/Program File/..."`），否则 `INVALID_ARGS`；
+- 原理图 canvas API（网表/PNG/ERC）必须 `openDocument(<图页 UUID>)`，传原理图 UUID 会挂起后返回空；
+- `sch_SourcePrimitiveWire.get` / `sch_SourcePrimitiveAttribute.get` 本版本不存在；
+- `pcb_PrimitivePour.create` 的 `pourFillMethod` 必须传小写 `'solid'`；
+- `rebuildAllCopperRegions()` / `rebuildCopperRegionsByLayer()` 本版本返回空，改用 `pour.rebuildCopperRegion()`。
+
+**下一步**：阶段 B 器件选型与设计规格。
+
+---
