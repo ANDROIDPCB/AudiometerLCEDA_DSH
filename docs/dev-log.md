@@ -83,3 +83,14 @@
 - 未完成：器件仍按原理图坐标落在板框外（尚未分区摆放）、未布线、未铺铜、未建四层叠层；
   DRC `failed / 329` 条。详见 `reports/hardware/stage-d-pcb-status.md`。
 - 相关验收项（D-01~D-10）保持 NOT_RUN / FAIL，**未放行制造**。
+---
+
+## 2026-12-16 · 阶段 B：设计与器件选型文档（完成初稿）
+
+- 新增 `hardware/design-spec.json`（locked/selected/derived/unknown 分类，含 6.35 插座映射等未知项）
+- 新增 `hardware/component-evidence.csv`（19 类关键器件证据；库存/价格本机 CLI 不返回，标记"未获取"）
+- 新增 `hardware/power-budget.md`（电源树、各轨负载、热耗、续航估算，全部标注为设计计算）
+- 新增 `hardware/audio-interface.json`（I²S/I²C 引脚、模拟链路、BTL 输出、静音/使能、校准边界）
+- 新增 `hardware/reports/audio-link-report.md` + `hardware/design/audio-budget.mjs`（Skill 的 audio_budget.py 的 Node 等价实现，本机无 Python）
+- 关键参数来源：TI SLOS364F（TPA6203A1 增益=RF/RI）、TI SLUS810/SLUA947A（BQ24074 公式：R_ISET=890/I、R_ILIM=1610/I、TMR=时间*3600/(10*48)）、TPS63070（VFB=0.8V，VSEL/FB2）
+- 所有实测项保持 NOT_RUN

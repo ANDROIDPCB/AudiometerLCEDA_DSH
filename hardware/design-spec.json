@@ -1,0 +1,82 @@
+{
+  "project": "便携式听损检测设备（AudioMeter-LCEDA）",
+  "revision": "V0.3-stageA-C",
+  "lastUpdated": "2026-12-15",
+  "authority": {
+    "customSkill": ".agents/skill/portable-audiometer-hardware (V0.2, ES8388)",
+    "officialCli": "lceda-pro 4.1.128.eafc08c8 (HALF_OFFLINE)",
+    "designSource": "hardware/design/design.mjs -> hardware/design/netlist.json"
+  },
+  "requirements": {
+    "wireless": "Wi-Fi SoftAP (ESP32-S3)",
+    "mobile_hosts_measurement": true,
+    "battery_powered": true,
+    "response_button": true,
+    "audio_channels": 2,
+    "jack_diameter_mm": 6.35,
+    "editable_easyeda_project": true,
+    "audio_codec": "ES8388",
+    "sample_rate_hz": 48000,
+    "sample_bits_effective": 24,
+    "i2s_slot_bits": 32,
+    "level_step_db": 5,
+    "board_layers": 4,
+    "board_size_target_mm": [60, 45],
+    "board_size_actual_mm": [70, 50],
+    "board_size_note": "超出 60x45 目标；按 Skill 需用户确认（当前为草稿，未放行制造）"
+  },
+  "locked": {
+    "audio_codec": "ES8388 (LCSC C365736, QFN-28-EP 4x4)",
+    "output_nets": ["HP_L_P", "HP_L_N", "HP_R_P", "HP_R_N"],
+    "btl_ground_connection_allowed": false,
+    "manufacture_without_user_approval": false,
+    "human_test_before_calibration": false
+  },
+  "selected": {
+    "mcu": { "mpn": "ESP32-S3-WROOM-1-N8R8", "lcsc": "C2913201", "footprint": "WIRELM-SMD_ESP32-S3-WROOM-1" },
+    "codec": { "mpn": "ES8388", "lcsc": "C365736", "footprint": "QFN-28_L4.0-W4.0-P0.45-BL-EP" },
+    "amp": { "mpn": "TPA6203A1DGNR", "lcsc": "C202146", "count": 2, "footprint": "MSOP-8_L3.0-W3.0-P0.65-LS5.0-BL-EP" },
+    "charger": { "mpn": "BQ24074RGTR", "lcsc": "C54313", "i_chg_mA": 500, "i_in_limit_mA": 500, "timer_h": 4, "termination": "default 10% (ITERM open)" },
+    "buck_boost": { "mpn": "TPS63070RNMT", "lcsc": "C964639", "vout_nominal_v": 3.328, "fb_top": "316k 1%", "fb_bottom": "100k 1%", "forced_pwm": true },
+    "usb": { "mpn": "TYPE-C-31-M-12", "lcsc": "C165948", "cc_rd": "5.1k x2", "esd": "USBLC6-2SC6 (C2687116)" },
+    "jacks": { "mpn": "PJ-612-6A", "lcsc": "C145803", "count": 2, "insulated": "plastic body, no panel metal" },
+    "battery_connector": { "mpn": "B2B-PH-K-S", "lcsc": "C20504437" },
+    "power_switch": { "mpn": "SK-12D07-VG 4 NS PA", "lcsc": "C2818299" },
+    "tact_switches": { "mpn": "TS-1187A-B-E-B", "lcsc": "C2885180", "count": 4 },
+    "inductor": { "value": "1.5uH", "lcsc": "C42099", "package": "4x4mm" },
+    "ferrite_bead": { "mpn": "BLM18PG121SH1D", "lcsc": "C71635", "count": 2 }
+  },
+  "derived": {
+    "i2s_mclk_hz": 12288000,
+    "i2s_bclk_hz": 3072000,
+    "i2s_lrck_hz": 48000,
+    "i2c_7bit_address": "0x10",
+    "amp_diff_gain": 0.5,
+    "amp_gain_formula": "RF/RI = 10k/20k (TPA6203A1 数据手册 SLOS364F Figure 30 单端输入)",
+    "input_hp_fc_hz": 7.96,
+    "codec_fullscale_vrms_typ": 1.0,
+    "output_vrms_nominal": 0.5,
+    "amp_supply_range_v": "SYS_SW 3.0~4.4V (电池/ USB)",
+    "analog_supply": "3V3_D 经磁珠 BLM18PG121SH1D + 10uF + 100nF 滤波得到 3V3_A（非独立稳压，属 Skill 允许的滤波网络方案）"
+  },
+  "verified": {
+    "netlist_vs_editor": "71/71 identical（check-netlist.mjs）",
+    "erc": "0 error, warnings only",
+    "pcb_state": "器件已导入并摆放；4 层已设置；布线进行中；未铺铜"
+  },
+  "unknown": {
+    "headphone_model": null,
+    "headphone_connector_wiring": null,
+    "headphone_impedance_curve": null,
+    "headphone_sensitivity": null,
+    "max_output_spl": null,
+    "calibration": null,
+    "jack_pin_mapping_TIP_SLEEVE": "PJ-612-6A 引脚 1/3 假定为 Tip/Sleeve，必须用万用表通断法核验",
+    "headphone_channels_isolated": null,
+    "jack_sleeve_isolated_from_chassis": null,
+    "btl_measurement_compatible": null,
+    "approved_output_limit": null,
+    "battery_exact_model": null,
+    "part_stock_and_price": "本机 CLI API 不返回库存/价格，未获取"
+  }
+}

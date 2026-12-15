@@ -1,0 +1,21 @@
+Ref,Function,Manufacturer,MPN,LCSC,Package,KeyParams,Evidence,Stock/Price,Status
+U1,锂电充电+电源路径,TI,BQ24074RGTR,C54313,VQFN-16 3x3 EP,"4.2V 线性充电 + power path; I_CHG=890/R_ISET; I_IN=1610/R_ILIM; ITERM 默认 10%",LCEDA lib_Device.getByLcscIds + TI SLUS810/SLUA947A,未获取(本机API不返回),已选
+U2,3.3V 升降压,TI,TPS63070RNMT,C964639,VQFN-HR-15 3x2.5,"2V-16V 输入, 2A, 2.5-9V 输出, 2.4MHz, VFB=0.8V",LCEDA 库 + TI 数据手册(本次抽取文本),未获取,已选
+U3,主控 Wi-Fi 模组,Espressif,ESP32-S3-WROOM-1-N8R8,C2913201,SMD 25.5x18 板载天线,"8MB Flash + 8MB PSRAM; 3V3 330mA TX 峰值",LCEDA 库 + Espressif 官方引脚定义,未获取,已选
+U4,音频 CODEC（用户锁定）,Everest-semi,ES8388,C365736,QFN-28-EP 4x4,"24bit 立体声; I2S/I2C; DVDD/PVDD 3.3V; AVDD/HPVDD 3.3V",LCEDA 库 + 原厂 Rev10.0 手册,未获取,锁定
+U5,左声道 BTL 功放,TI,TPA6203A1DGNR,C202146,MSOP-8 EP,"2.5-5.5V; 差分 BTL; 增益=RF/RI; 1.7mA 静态",LCEDA 库 + TI SLOS364F,未获取,已选
+U6,右声道 BTL 功放,TI,TPA6203A1DGNR,C202146,MSOP-8 EP,同 U5,同 U5,未获取,已选
+U7,USB 数据线 ESD,ST,USBLC6-2SC6,C2687116,SOT-23-6,"2 线 ESD + VBUS",LCEDA 库,未获取,已选
+J1,USB Type-C 16P,Korean Hroparts,TYPE-C-31-M-12,C165948,USB-C SMD 16P,"CC1/CC2; D+/D-; VBUS; 4x EH 屏蔽脚",LCEDA 库,未获取,已选
+J2,锂电池座,Korean Hroparts,B2B-PH-K-S,C20504437,THT 2P,"1=BAT 2=GND",LCEDA 库,未获取,已选(极性需实物核验)
+J3,左耳 6.35mm 插座,Korean Hroparts,PJ-612-6A,C145803,THT 6P,"6.35mm; 500mA 30V; 塑料外壳",LCEDA 库 + 实物图,未获取,"已选(Tip/Sleeve 引脚映射待万用表核验)"
+J4,右耳 6.35mm 插座,Korean Hroparts,PJ-612-6A,C145803,THT 6P,同 J3,同 J3,未获取,同 J3
+J5,外接应答器接口,Korean Hroparts,B2B-PH-K-S,C20504437,THT 2P,"无源干接点",LCEDA 库,未获取,已选
+SW1,电源滑动开关,,SK-12D07-VG 4 NS PA,C2818299,THT,"SPDT 1/2/3",LCEDA 库,未获取,已选
+SW2-4,RESET/BOOT/应答按键,,TS-1187A-B-E-B,C2885180,SMD 5.1x5.1,4 脚轻触,LCEDA 库,未获取,已选
+L1,升降压电感,,SWPA4020S1R5NT,C42099,SMD 4x4,"1.5uH",LCEDA 库,未获取,已选
+FB1-2,电源滤波磁珠,TDK,BLM18PG121SH1D,C71635,0603,"120ohm@100MHz",LCEDA 库,未获取,已选(额定电流需复核)
+F1,VBUS 自恢复保险丝,,SMD1206P075TF,C20987,1206,"0.75A PTC",LCEDA 库,未获取,已选
+D1-2,指示 LED,,KT-0603R,C2286,0603,红,LCEDA 库,未获取,已选
+TP1-25,测试点,,PZ254V-11-01P,C492400,THT 1P 2.54,"25 个测试点",LCEDA 库,未获取,已选
+R/C,阻容与匹配电阻,多厂商,见 hardware/design/bom-from-netlist.csv,多,0402/0603,1% 及 0.1%(RI/RF),LCEDA 库 Basic/Extended,未获取,已选

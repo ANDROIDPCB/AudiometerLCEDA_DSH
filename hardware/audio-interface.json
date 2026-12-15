@@ -1,0 +1,58 @@
+{
+  "interface": "AudioMeter-LCEDA V0.3",
+  "i2s": {
+    "role": "ESP32-S3 master / ES8388 slave",
+    "mclk_hz": 12288000,
+    "bclk_hz": 3072000,
+    "lrck_hz": 48000,
+    "bits_effective": 24,
+    "slot_bits": 32,
+    "mclk_multiple": 256,
+    "format": "I2S, 32-bit slot, playback only (ADC 关闭)",
+    "pins": {
+      "MCLK": "GPIO13 -> R 33Ω -> I2S_MCLK -> ES8388 pin1",
+      "BCLK": "GPIO5 -> R 33Ω -> I2S_BCLK -> ES8388 pin5",
+      "LRCK": "GPIO6 -> R 33Ω -> I2S_LRCK -> ES8388 pin7",
+      "DOUT": "GPIO7 -> R 33Ω -> I2S_DOUT -> ES8388 pin6 (DSDIN)",
+      "ASDOUT": "NC (测试点可选，首版不启用 ADC)"
+    }
+  },
+  "i2c": {
+    "pins": { "SDA": "GPIO11 -> I2C_SDA -> ES8388 pin27 (CDATA)", "SCL": "GPIO12 -> I2C_SCL -> ES8388 pin28 (CCLK)" },
+    "pullups": "4.7k x2 到 3V3_D",
+    "ce_pin": "ES8388 pin26 -> GND (7-bit 地址 0x10)",
+    "speed_hz": 100000
+  },
+  "analog_path": {
+    "codec_outputs": { "left": "LOUT1 pin12 -> DAC_L", "right": "ROUT1 pin11 -> DAC_R" },
+    "input_network": "CI 1uF + RI 20k(0.1%) + RF 10k(0.1%), 参考支路 IN+ 经 20k + 1uF 到 GND",
+    "amp_gain": 0.5,
+    "codec_fullscale_vrms_typ": 1.0,
+    "output_vrms_nominal": 0.5,
+    "input_hp_fc_hz": 7.96,
+    "amp_supply": "AMP_SUPPLY (SYS_SW 经磁珠 + 10uF/100nF)"
+  },
+  "outputs": {
+    "topology": "floating BTL, 每声道独立, 任何有源输出不接 GND",
+    "nets": ["HP_L_P", "HP_L_N", "HP_R_P", "HP_R_N"],
+    "jacks": [
+      { "ref": "J3", "side": "left", "pins": { "1": "HP_L_P (假定 Tip)", "3": "HP_L_N (假定 Sleeve)", "2/4/5/6": "NC" }, "verified": false },
+      { "ref": "J4", "side": "right", "pins": { "1": "HP_R_P (假定 Tip)", "3": "HP_R_N (假定 Sleeve)", "2/4/5/6": "NC" }, "verified": false }
+    ],
+    "series_isolation": "R_L/R_R OP/ON 0Ω 占位，可换小阻值",
+    "test_points": ["TP_HPLP", "TP_HPLN", "TP_HRPV", "TP_HRNV"],
+    "measurement_rule": "BTL 端点必须用差分探头/隔离测量，禁止将示波器地夹接 VO- 或 Sleeve"
+  },
+  "mute_and_enable": {
+    "amp_enable": { "left": "GPIO8 -> R 1k -> AMP_EN_L, 100k 下拉到 GND", "right": "GPIO14 -> R 1k -> AMP_EN_R, 100k 下拉到 GND" },
+    "shutdown_polarity": "低有效 (SHUTDOWN#)，复位默认 OFF",
+    "vbus_sense": "VBUS 47k/68k 分压 -> GPIO15 (≈2.96V 高电平)",
+    "startup_sequence": "先关功放 -> 初始化 ES8388/时钟 -> 送零 -> 使能功放；停机反序",
+    "usb_measurement_allowed": false
+  },
+  "calibration": {
+    "hl_display_allowed": false,
+    "reason": "未标定耳机/耦合腔；未取得 RETSPL",
+    "status": "NOT_RUN"
+  }
+}
