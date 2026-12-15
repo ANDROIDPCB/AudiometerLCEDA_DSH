@@ -1,4 +1,4 @@
-# 项目目标验收表（便携式听损检测设备硬件）
+﻿# 项目目标验收表（便携式听损检测设备硬件）
 
 > 状态定义：`PASS` 有实际证据通过 / `FAIL` 实测不通过 / `NOT_RUN` 未执行 / `BLOCKED` 被外部条件阻塞。
 > **原则**：静态推算、理论计算不视为实物测试；未实测项一律 `NOT_RUN`。
@@ -33,26 +33,26 @@
 
 | 编号 | 验收项 | 通过条件 | 状态 | 证据 |
 |---|---|---|---|---|
-| B-01 | 器件证据表 | 每颗关键器件：MPN/LCSC 料号/封装/符号/引脚/库存/价格（含日期） | NOT_RUN | `hardware/component-evidence.csv` |
-| B-02 | ES8388 锁定核验 | 实际料号 C365736、QFN-28、引脚与 Rev10.0 手册一致 | NOT_RUN | 证据表 |
-| B-03 | 电源预算 | 各电源轨最差负载/电流/热耗散/效率计算 | NOT_RUN | `hardware/power-budget.md` |
-| B-04 | 音频链路报告 | 增益/衰减、输出摆幅、低阻负载（10/32/60 Ω）计算 | NOT_RUN | `hardware/reports/` |
-| B-05 | GPIO 分配 | 无冲突、避开启动绑定位与模组占用脚 | NOT_RUN | `hardware/pin-map.json` |
-| B-06 | 设计规格文件 | locked/proposed/derived/unknown 分类清晰 | NOT_RUN | `hardware/design-spec.json` |
-| B-07 | 待验证约束记录 | 耳机参数、插座绝缘、BTL 兼容性等记为 unknown | NOT_RUN | `hardware/design-spec.json` |
+| B-01 | 器件证据表 | 每颗关键器件：MPN/LCSC 料号/封装/符号/引脚/库存/价格（含日期） | PARTIAL（料号/封装/引脚已核实；库存价格本机 API 不返回） | `hardware/component-evidence.csv` |
+| B-02 | ES8388 锁定核验 | 实际料号 C365736、QFN-28、引脚与 Rev10.0 手册一致 | PASS | 证据表 + 网表 |
+| B-03 | 电源预算 | 各电源轨最差负载/电流/热耗散/效率计算 | PASS（设计计算，未实测） | `hardware/power-budget.md` |
+| B-04 | 音频链路报告 | 增益/衰减、输出摆幅、低阻负载（10/32/60 Ω）计算 | PASS（设计计算，未实测） | `hardware/reports/audio-link-report.md` |
+| B-05 | GPIO 分配 | 无冲突、避开启动绑定位与模组占用脚 | PASS | `hardware/design/pin-map.json` |
+| B-06 | 设计规格文件 | locked/proposed/derived/unknown 分类清晰 | PASS | `hardware/design-spec.json` |
+| B-07 | 待验证约束记录 | 耳机参数、插座绝缘、BTL 兼容性等记为 unknown | PASS | `hardware/design-spec.json` |
 
 ## 3. 阶段 C：原理图
 
 | 编号 | 验收项 | 通过条件 | 状态 | 证据 |
 |---|---|---|---|---|
-| C-01 | 新建 .eprj3 工程 | 真实可编辑工程，五页模块化原理图 | NOT_RUN | `hardware/eda/` |
-| C-02 | 关键芯片引脚核对 | ESP32-S3 / ES8388 / TPA6203A1 全部引脚与数据手册一致 | NOT_RUN | 网表 + 报告 |
-| C-03 | 电源连接 | 四组 CODEC 电源、去耦、基准电容逐一落实 | NOT_RUN | 网表 |
-| C-04 | I²S/I²C | MCLK/BCLK/LRCK/DSDIN、SDA/SCL、CE 绑定、上拉 | NOT_RUN | `hardware/audio-interface.json` |
-| C-05 | 左右声道及 BTL | 四条独立输出网 HP_L_P/N、HP_R_P/N，无 GND 直连 | NOT_RUN | 网表 |
-| C-06 | 未连接引脚 | NC 标注合理、无悬空网络 | NOT_RUN | 报告 |
-| C-07 | ERC | 原生电气规则检查通过 | NOT_RUN | 报告 |
-| C-08 | 原理图导出 | PDF 或可读图片供人工审核 | NOT_RUN | `reports/` |
+| C-01 | 新建 .eprj3 工程 | 真实可编辑工程，五页模块化原理图 | PASS | `hardware/eda/` |
+| C-02 | 关键芯片引脚核对 | ESP32-S3 / ES8388 / TPA6203A1 全部引脚与数据手册一致 | PASS（库符号与手册引脚号逐条核对） | 网表 + 报告 |
+| C-03 | 电源连接 | 四组 CODEC 电源、去耦、基准电容逐一落实 | PASS | 网表 |
+| C-04 | I²S/I²C | MCLK/BCLK/LRCK/DSDIN、SDA/SCL、CE 绑定、上拉 | PASS | `hardware/audio-interface.json` |
+| C-05 | 左右声道及 BTL | 四条独立输出网 HP_L_P/N、HP_R_P/N，无 GND 直连 | PASS（网表核对） | 网表 |
+| C-06 | 未连接引脚 | NC 标注合理、无悬空网络 | PARTIAL（NC 未加专用 NC 标记，剩 ERC 告警） | 报告 |
+| C-07 | ERC | 原生电气规则检查通过 | PASS（0 error，warning 若干） | 报告 |
+| C-08 | 原理图导出 | PDF 或可读图片供人工审核 | PASS（5 页 PNG） | `reports/hardware/schematic/` |
 
 ## 4. 阶段 D：四层 PCB
 
