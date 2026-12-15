@@ -94,3 +94,12 @@
 - 新增 `hardware/reports/audio-link-report.md` + `hardware/design/audio-budget.mjs`（Skill 的 audio_budget.py 的 Node 等价实现，本机无 Python）
 - 关键参数来源：TI SLOS364F（TPA6203A1 增益=RF/RI）、TI SLUS810/SLUA947A（BQ24074 公式：R_ISET=890/I、R_ILIM=1610/I、TMR=时间*3600/(10*48)）、TPS63070（VFB=0.8V，VSEL/FB2）
 - 所有实测项保持 NOT_RUN
+---
+
+## 2026-12-16 · 阶段 D 进展（PCB 布局与布线）
+
+- **单位坑**：嘉立创EDA PCB API 用 mil 而非 mm；已修正（×39.3701）。
+- 器件导入 126 个；板框 70×50mm（层11）；四层叠层已设。
+- 自动布线作业 autoroute-1 完成：1320 tracks / 171 vias；DRC 32 条（23 spacing + 9 未连接）。
+- 重新摆放消除重叠后 spacing 降至 11，清线并重启 autoroute-2。
+- 仍未完成：四层铺铜、天线禁铜区、阻抗线宽、成对布线与对称性检查、DRC 清零、制造导出。
