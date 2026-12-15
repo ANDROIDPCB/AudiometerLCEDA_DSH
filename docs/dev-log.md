@@ -127,3 +127,12 @@
 - 尝试：\overwriteCurrentRuleConfiguration(getRuleConfiguration('...Multiple Layers Board').config)\ 返回 undefined 且不生效；\saveRuleConfiguration\ 返回 false；\setAsDefaultRuleConfiguration\ 返回 false。系统规则集不允许通过 CLI 覆写，需在编辑器界面操作或另建自定义规则。
 - DRC 仍为 250 条（244 spacing + 6 未连接）；实测 Track/Track 间距 0.176–0.306 mm 而规则要求 0.40157 mm。
 - 结论：需要在编辑器界面切换为四层规则集后重跑布线，或按 0.4 mm 间距要求重布。
+
+---
+
+## 2026-12-16 03:00 · autoroute-3 完成与覆铜重建
+
+- autoroute-3（显式 rules.clearance=16mil/padClearance=16/edge=10/width=8/via=24/12）：完成 1375 tracks / 183 vias。
+- 路由后覆铜填充过期导致 DRC 暴涨到 1592；逐块 rebuildCopperRegion()（8 块，4 块有填充）后 DRC 降到 **133**（129 spacing + 4 未连接）。
+- 违规构成：Track/Slot Region 48、Track/Track 23、Board Outline/Track 15、Track/Via 15、Track/TH Pad 5、Via/Slot Region 5、Hole/Slot Region 5、Board Outline/TH Pad 4 等。
+- 仍不满足放行（DRC 未清零、铺铜未全部填充、无天线禁铜、无阻抗求解）。

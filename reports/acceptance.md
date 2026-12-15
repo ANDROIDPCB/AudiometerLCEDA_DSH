@@ -24,7 +24,7 @@
 | 阶段 C 原理图 | PASS（网表 71/71 一致；ERC 0 error） |
 | 阶段 D PCB 布局 | PARTIAL（126 器件分区摆放，仍有 11 条器件间距违规） |
 | 阶段 D 四层叠层 | PASS（4 层已设） |
-| 阶段 D 布线 | PARTIAL（autoroute-2：1376 tracks / 178 vias；6 条未连接） |
+| 阶段 D 布线 | PARTIAL（autoroute-3：1375 tracks / 183 vias；4 条未连接） |
 | 阶段 D 铺铜 | PARTIAL（8 块覆铜：L1/L2/L3/L4 GND + L3 电源分区 3V3_D/SYS/3V3_A/AMP_SUPPLY；重建后 4 块有填充） |
 | 阶段 D 天线禁铜区 | NOT_RUN |
 | 阶段 D USB 阻抗 / 电源线宽加宽 / BTL 成对布线 | NOT_RUN（当前为自动布线默认线宽） |
