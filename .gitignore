@@ -1,0 +1,101 @@
+# ============================================================
+#  便携式听损检测设备 — 禁止提交清单 (.gitignore)
+#  规则：登录凭据 / API Key / 本地缓存 / 临时文件 / 不公开内容
+# ============================================================
+
+# ---------- 登录凭据与密钥（绝不入库） ----------
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt.local
+secrets/
+secret.*
+credentials/
+credential.*
+auth.json
+*.auth.json
+token.txt
+*token*.json
+!.eda-token.schema.json
+.cookies
+.cookie
+.netrc
+.git-credentials
+.ssh/
+*.kdbx
+
+# 嘉立创EDA / JLC 账号相关本地配置（含登录态）
+**/config.json
+!hardware/**/config.json
+lceda-account*.json
+jlc-account*.json
+*userdata*.json
+session-cookie*
+
+# ---------- 本地临时文件与日志 ----------
+tmp/
+temp/
+*.tmp
+*.bak
+*.swp
+*~
+~$*
+*.part
+*.crdownload
+logs/*.log
+*.log
+!reports/**/*.log
+
+# ---------- Python / Node 缓存 ----------
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+node_modules/
+.pnpm-store/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# ---------- 编辑器 / 系统 ----------
+.vscode/
+.idea/
+*.code-workspace
+.DS_Store
+Thumbs.db
+desktop.ini
+.history/
+
+# ---------- 嘉立创EDA 编辑器产生的本地状态 ----------
+# 工程本身的 .eprj3 / .esch2 / .epcb2 / .epan2 / .ecfg 是交付物，必须入库。
+# 但编辑器/备份自动生成的临时工作文件不入库。
+*_backup/
+*_backup.*
+*.eprj3.lock
+*.eprj3.bak
+.lceda/
+.lceda-cache/
+**/history/
+**/cache/
+**/backup/
+
+# ---------- 嘉立创EDA 自动备份目录（编辑器会在工程内生成 history） ----------
+hardware/eda/**/history/
+hardware/eda/**/*.history/
+
+# ---------- 制造输出中的大体积中间产物 ----------
+hardware/manufacturing/**/preview_cache/
+hardware/manufacturing/**/*.zip.tmp
+reports/hardware/**/raw_cache/
+
+# ---------- 其他 ----------
+*.exe
+*.dll
+*.zip
+!hardware/manufacturing/**/*.zip
+!hardware/manufacturing/**/*.7z
