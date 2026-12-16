@@ -203,3 +203,21 @@
 - 结果：tracks 1036 / vias 147；DRC 90 = 2 条封装固有 + 88 未连接；其余 spacing 违规 0。
   详见 `reports/hardware/pcb-routing-stage4-escring-2026-12-16.md`。
 - 结论：引擎对 I²S 求解失败，下一轮改为对 I²S 8 条 2 端短链做脚本化手工布线，或改用常规引擎试单组。
+
+---
+
+## 2026-12-16 · 布线阶段④续2：自研网格迷宫布线路由试验（已回滚）+ 重开校验
+
+- 自研 3 层（L1/L3/L4）0.2mm 网格 A* 迷宫路由器（`tmp/maze.mjs`），对 88 条未连接做补线：
+  首轮 CLR 0.36 太保守（0 条通过），改欧氏 pad 间距 + CLR 0.27 后 **56 条连上**、14 条失败。
+  应用后原生 DRC 从 90 爆到 **269**：Track/Track 122、Track/SMD Pad 26、Track/Via 34、Track/Hole 25 等
+  —— 原因是每条 net 的障碍图只按“应用前几何”构建、同批新走线互相不认识（0.2mm 平行线违反 0.102mm 规则）。
+  已用几何 diff 删掉新加走线/过孔回滚；回滚把 18 段被分割的旧线也误删，出现 10 条 dangling Track NC 与 2 条 spacing。
+- 处理：`cleanup_parts.js` 删除 dangling 线段/过孔 + 2 条违规线后 DRC=94；再用
+  `lceda-pro session close` 关闭两个会话 → `git checkout` 恢复 be21448 → `lceda-pro open --path` 重开新会话校验：
+  tracks 1036 / vias 147 / DRC 90。
+- **重开后 DRC 新出现 `Import Changes / Netlist Error`（PCB 与原理图网表不一致，1 条）**：
+  重复执行 `pcb_Document.importChanges(schUuid,true)`×2 后该条消失，DRC 回到
+  **90 = 2 条封装固有 + 88 条未连接**（82 SMD + 5 TH + 1 Via），TP 位置与 placements3 一致（TP1 15.43,32,r270）。
+- 下一步（下一轮）：迷宫路由器改成 **逐条串行**（每条走完立即把新铜加入障碍图再算下一条）
+  并按 (net, clearance) 增量清障碍；或先只做 8 条 I²S。

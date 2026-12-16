@@ -36,24 +36,6 @@
       }
     },
     "sheets": {
-      "24a359330c8d9016": {
-        "uuid": "24a359330c8d9016",
-        "title": "POWER",
-        "schematic_uuid": "63727dd79b55c163",
-        "zIndex": 46,
-        "source": "",
-        "version": "1797397364534",
-        "updateTime": 1797397364534
-      },
-      "c4c38c1e06585aba": {
-        "uuid": "c4c38c1e06585aba",
-        "title": "MCU_USB",
-        "schematic_uuid": "63727dd79b55c163",
-        "zIndex": 47,
-        "source": "",
-        "version": "1797397365629",
-        "updateTime": 1797397365629
-      },
       "65b1873305831dd2": {
         "uuid": "65b1873305831dd2",
         "title": "AUDIO_CODEC",
@@ -72,6 +54,24 @@
         "version": "1797397368834",
         "updateTime": 1797397368834
       },
+      "c4c38c1e06585aba": {
+        "uuid": "c4c38c1e06585aba",
+        "title": "MCU_USB",
+        "schematic_uuid": "63727dd79b55c163",
+        "zIndex": 47,
+        "source": "",
+        "version": "1797397365629",
+        "updateTime": 1797397365629
+      },
+      "24a359330c8d9016": {
+        "uuid": "24a359330c8d9016",
+        "title": "POWER",
+        "schematic_uuid": "63727dd79b55c163",
+        "zIndex": 46,
+        "source": "",
+        "version": "1797397364534",
+        "updateTime": 1797397364534
+      },
       "d6c2bfe23f2d2d01": {
         "uuid": "d6c2bfe23f2d2d01",
         "title": "RESPONSE_DEBUG",
@@ -89,8 +89,8 @@
         "board": "df10e51783f22a44",
         "parent_uuid": "",
         "source": "",
-        "version": "1797403019637",
-        "updateTime": 1797403019637
+        "version": "1797403915404",
+        "updateTime": 1797403915404
       }
     },
     "panels": {
