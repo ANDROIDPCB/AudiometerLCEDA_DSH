@@ -7,13 +7,13 @@ U1,P1,BQ24074RGTR,C54313,"单节锂电充电+电源路径",1,LCEDA lib_Device
 R3,P1,3.24k,C11457,"输入限流 500mA",1,LCEDA lib_Device
 R4,P1,1.78k,C113478,"充电电流 500mA",1,LCEDA lib_Device
 R5,P1,30k,C25776,"安全定时器 4h",1,LCEDA lib_Device
-R6,P1,10k,C25744,"TS 固定 25℃ 模拟",1,LCEDA lib_Device
+R6,P1,10k (无NTC时安装),C25744,"TS 固定电阻；使用带NTC电池时 R6 DNP",1,LCEDA lib_Device
 C1,P1,4.7uF,C16210,"充电器输入电容",1,LCEDA lib_Device
 C2,P1,4.7uF,C16210,"充电器输出电容",1,LCEDA lib_Device
 C3,P1,10uF,C19702,"SYS 体电容",1,LCEDA lib_Device
 R7,P1,1k,C11702,"充电指示限流",1,LCEDA lib_Device
 D1,P1,RED LED,C2286,"充电指示 LED",1,LCEDA lib_Device
-J2,P1,B2B-PH-K-S,C20504437,"锂电池座 2P (1=BAT 2=GND)",1,LCEDA lib_Device
+J2,P1,B3B-PH-K-S(LF)(SN),C131339,"锂电池座 3P (1=BAT+ 2=GND 3=NTC)",1,LCEDA lib_Device
 SW1,P1,SK-12D07-VG4,C2818299,"电源滑动开关",1,LCEDA lib_Device
 U2,P1,TPS63070RNMT,C964639,"3.3V 同步升降压 2A",1,LCEDA lib_Device
 L1,P1,1.5uH,C42099,"BUCK 电感 4A",1,LCEDA lib_Device
@@ -99,7 +99,10 @@ SW4,P5,TS-1187A,C2885180,"受试者应答按键",1,LCEDA lib_Device
 R37,P5,10k,C25744,"应答上拉",1,LCEDA lib_Device
 R38,P5,100Ω,C25076,"应答串阻",1,LCEDA lib_Device
 C41,P5,10nF,C318577,"应答 RC 滤波",1,LCEDA lib_Device
-J5,P5,B2B-PH-K-S,C20504437,"外接应答器接口 (无源干接点)",1,LCEDA lib_Device
+J5,P5,B2B-PH-K-S,C20504437,"外接应答器接口 (无源干接点, 经 R39 串阻 + D3 ESD)",1,LCEDA lib_Device
+R39,P5,100Ω,C25076,"外接应答器串阻(限流/抗扰)",1,LCEDA lib_Device
+D3,P5,PESD5V0S1BA,C2827694,"外接应答器 ESD 保护",1,LCEDA lib_Device
+C42,P1,4.7uF,C16210,"BAT 引脚旁路电容(BQ24074 数据手册要求)",1,LCEDA lib_Device
 TP1,P1,TP,C492400,"VBUS 输入",1,LCEDA lib_Device
 TP2,P1,TP,C492400,"电池电压",1,LCEDA lib_Device
 TP3,P1,TP,C492400,"充电器系统输出",1,LCEDA lib_Device

@@ -31,55 +31,55 @@
         "name": "Audiometer-HW",
         "board": "df10e51783f22a44",
         "source": "",
-        "version": "1797349332568",
-        "updateTime": 1797349332568
+        "version": "1797390528343",
+        "updateTime": 1797390528343
       }
     },
     "sheets": {
-      "4957c52a60141c01": {
-        "uuid": "4957c52a60141c01",
+      "24a359330c8d9016": {
+        "uuid": "24a359330c8d9016",
         "title": "POWER",
         "schematic_uuid": "63727dd79b55c163",
-        "zIndex": 11,
+        "zIndex": 46,
         "source": "",
-        "version": "1797349300425",
-        "updateTime": 1797349300425
+        "version": "1797390479967",
+        "updateTime": 1797390479967
       },
-      "67575833e61cfd38": {
-        "uuid": "67575833e61cfd38",
+      "c4c38c1e06585aba": {
+        "uuid": "c4c38c1e06585aba",
         "title": "MCU_USB",
         "schematic_uuid": "63727dd79b55c163",
-        "zIndex": 12,
+        "zIndex": 47,
         "source": "",
-        "version": "1797349309728",
-        "updateTime": 1797349309728
+        "version": "1797390490928",
+        "updateTime": 1797390490928
       },
-      "53a0b20cbe57dcf1": {
-        "uuid": "53a0b20cbe57dcf1",
+      "65b1873305831dd2": {
+        "uuid": "65b1873305831dd2",
         "title": "AUDIO_CODEC",
         "schematic_uuid": "63727dd79b55c163",
-        "zIndex": 13,
+        "zIndex": 48,
         "source": "",
-        "version": "1797349317245",
-        "updateTime": 1797349317245
+        "version": "1797390501933",
+        "updateTime": 1797390501933
       },
-      "8fc6060f05699024": {
-        "uuid": "8fc6060f05699024",
+      "847e799332001f17": {
+        "uuid": "847e799332001f17",
         "title": "AUDIO_DRIVER_JACKS",
         "schematic_uuid": "63727dd79b55c163",
-        "zIndex": 14,
+        "zIndex": 49,
         "source": "",
-        "version": "1797349329076",
-        "updateTime": 1797349329076
+        "version": "1797390520337",
+        "updateTime": 1797390520337
       },
-      "8b828741f9ab69cc": {
-        "uuid": "8b828741f9ab69cc",
+      "d6c2bfe23f2d2d01": {
+        "uuid": "d6c2bfe23f2d2d01",
         "title": "RESPONSE_DEBUG",
         "schematic_uuid": "63727dd79b55c163",
-        "zIndex": 15,
+        "zIndex": 50,
         "source": "",
-        "version": "1797349332568",
-        "updateTime": 1797349332568
+        "version": "1797390528343",
+        "updateTime": 1797390528343
       }
     },
     "pcbs": {

@@ -1,4 +1,4 @@
-﻿// 便携式听损检测设备 — 硬件设计源（Single Source of Truth）
+// 便携式听损检测设备 — 硬件设计源（Single Source of Truth）
 // 由 build.mjs 生成 netlist.json / BOM / pin-map / 证据表
 // 说明：pin -> net 映射为唯一连线依据；null 表示未连接（NC）
 
@@ -21,19 +21,19 @@ export const PARTS = {
   R_CC2: { lcsc: 'C25905', value: '5.1k', page: 'P1', desc: 'CC2 下拉(Rd)', pins: { '1': 'CC2', '2': 'GND' } },
   F1: { lcsc: 'C20987', value: '0.75A PTC', page: 'P1', desc: 'VBUS 自恢复保险丝', pins: { '1': 'VBUS', '2': 'VBUS_F' } },
   U1: { lcsc: 'C54313', value: 'BQ24074RGTR', page: 'P1', desc: '单节锂电充电+电源路径', pins: {
-    '1': 'BQ_TS', '2': 'BAT', '3': 'BAT', '4': 'GND', '5': 'VBUS_F', '6': 'GND', '7': 'PGOOD_N',
+    '1': 'BAT_NTC', '2': 'BAT', '3': 'BAT', '4': 'GND', '5': 'VBUS_F', '6': 'GND', '7': 'PGOOD_N',
     '8': 'GND', '9': 'nCHG', '10': 'SYS', '11': 'SYS', '12': 'BQ_ILIM', '13': 'VBUS_F',
     '14': 'BQ_TMR', '15': null, '16': 'BQ_ISET', '17': 'GND' } },
   R_ILIM: { lcsc: 'C11457', value: '3.24k', page: 'P1', desc: '输入限流 500mA', pins: { '1': 'BQ_ILIM', '2': 'GND' } },
   R_ISET: { lcsc: 'C113478', value: '1.78k', page: 'P1', desc: '充电电流 500mA', pins: { '1': 'BQ_ISET', '2': 'GND' } },
   R_TMR: { lcsc: 'C25776', value: '30k', page: 'P1', desc: '安全定时器 4h', pins: { '1': 'BQ_TMR', '2': 'GND' } },
-  R_TS: { lcsc: 'C25744', value: '10k', page: 'P1', desc: 'TS 固定 25℃ 模拟', pins: { '1': 'BQ_TS', '2': 'GND' } },
+  R_TS: { lcsc: 'C25744', value: '10k (无NTC时安装)', page: 'P1', desc: 'TS 固定电阻；使用带NTC电池时 R6 DNP', pins: { '1': 'BAT_NTC', '2': 'GND' } },
   C_IN: { lcsc: 'C16210', value: '4.7uF', page: 'P1', desc: '充电器输入电容', pins: { '1': 'VBUS_F', '2': 'GND' } },
   C_OUT: { lcsc: 'C16210', value: '4.7uF', page: 'P1', desc: '充电器输出电容', pins: { '1': 'SYS', '2': 'GND' } },
   C_SYS: { lcsc: 'C19702', value: '10uF', page: 'P1', desc: 'SYS 体电容', pins: { '1': 'SYS', '2': 'GND' } },
   R_LEDCHG: { lcsc: 'C11702', value: '1k', page: 'P1', desc: '充电指示限流', pins: { '1': 'SYS', '2': 'CHG_LED' } },
   D_CHG: { lcsc: 'C2286', value: 'RED LED', page: 'P1', desc: '充电指示 LED', pins: { '1': 'CHG_LED', '2': 'nCHG' } },
-  J2: { lcsc: 'C20504437', value: 'B2B-PH-K-S', page: 'P1', desc: '锂电池座 2P (1=BAT 2=GND)', pins: { '1': 'BAT', '2': 'GND' } },
+  J2: { lcsc: 'C131339', value: 'B3B-PH-K-S(LF)(SN)', page: 'P1', desc: '锂电池座 3P (1=BAT+ 2=GND 3=NTC)', pins: { '1': 'BAT', '2': 'GND', '3': 'BAT_NTC' } },
   SW1: { lcsc: 'C2818299', value: 'SK-12D07-VG4', page: 'P1', desc: '电源滑动开关', pins: { '1': 'SYS_SW', '2': 'SYS', '3': null } },
   U2: { lcsc: 'C964639', value: 'TPS63070RNMT', page: 'P1', desc: '3.3V 同步升降压 2A', pins: {
     '1': 'GND', '2': null, '3': 'BUCK_VAUX', '4': 'GND', '5': 'BUCK_FB', '6': null,
@@ -147,7 +147,10 @@ export const PARTS = {
   R_RPU: { lcsc: 'C25744', value: '10k', page: 'P5', desc: '应答上拉', pins: { '1': '3V3_D', '2': 'RESP_SW' } },
   R_RSER: { lcsc: 'C25076', value: '100Ω', page: 'P5', desc: '应答串阻', pins: { '1': 'RESP_SW', '2': 'RESP_KEY' } },
   C_RF: { lcsc: 'C318577', value: '10nF', page: 'P5', desc: '应答 RC 滤波', pins: { '1': 'RESP_SW', '2': 'GND' } },
-  J5: { lcsc: 'C20504437', value: 'B2B-PH-K-S', page: 'P5', desc: '外接应答器接口 (无源干接点)', pins: { '1': 'RESP_SW', '2': 'GND' } }
+  J5: { lcsc: 'C20504437', value: 'B2B-PH-K-S', page: 'P5', desc: '外接应答器接口 (无源干接点, 经 R39 串阻 + D3 ESD)', pins: { '1': 'RESP_EXT', '2': 'GND' } },
+  R_EXT_SER: { lcsc: 'C25076', value: '100Ω', page: 'P5', desc: '外接应答器串阻(限流/抗扰)', pins: { '1': 'RESP_EXT', '2': 'RESP_SW' } },
+  D_RESP: { lcsc: 'C2827694', value: 'PESD5V0S1BA', page: 'P5', desc: '外接应答器 ESD 保护', pins: { '1': 'RESP_EXT', '2': 'GND' } },
+  C_BAT: { lcsc: 'C16210', value: '4.7uF', page: 'P1', desc: 'BAT 引脚旁路电容(BQ24074 数据手册要求)', pins: { '1': 'BAT', '2': 'GND' } },
 };
 
 // ---------- 测试点 ----------
