@@ -164,3 +164,17 @@
   已加 NO_WIRES 区域（`KEEP_U1_EP_PAD`、`KEEP_J1_GND_*_R270`、`KEEP_J1_LOCATE_HOLE_1/2`、`KEEP_J3/J4_SLOT_REGION`）规避。
 - 电源组 19 网布通：588 tracks / 84 vias；重建 8 块覆铜；DRC 181 = 2（封装固有）+ 179（未连接）。
   电源网络本身 0 spacing 违规。详见 `reports/hardware/pcb-routing-stage1-power-2026-12-16.md`。
+
+---
+
+## 2026-12-16 · 布线②③：模拟链路 + USB（顺序调整：模拟/USB 先于电源）
+
+- ② 模拟 23 网单次作业在 20% 卡死（`sealed precheck`：U5 pin 10/11/12/19/20 被电源走线封死），取消后 clearRouting，
+  改序：**analog_ref（5）→ analog_in（8）→ analog_out（10）→ USB（2）→ 电源（19）**，每组后重建覆铜+DRC。
+- analog_in 出现 R_ACIN 的 4 条 slot 违规 → J3/J4 槽禁布区加 0.40mm halo，删 2 走线+1 过孔重布，归零。
+- USB：`pairClasses` 10mil/6mil、仅 L1（JLC04161H-7628 算得 90.3Ω）。作业完成。
+- 当前 DRC **133 = 2 封装固有 + 131 未连接**（I²S 8 网 + 低速 19 网未布）；tracks 833 / vias 112。
+  详见 `reports/hardware/pcb-routing-stage2-analog-usb-2026-12-16.md`。
+- 观察：极速引擎在 0.45mm pitch 的 U5 周围无逃线保留能力，先布的组容易封死后布的组（电源先布封 5 个模拟引脚，
+  模拟先布又封死 I2S_MCLK pin1），I²S 作业因此反复 `cluster ... no solution`。下一步需在“先 I²S 后模拟/电源”
+  或全板一次作业之间取舍。
