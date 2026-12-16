@@ -178,3 +178,15 @@
 - 观察：极速引擎在 0.45mm pitch 的 U5 周围无逃线保留能力，先布的组容易封死后布的组（电源先布封 5 个模拟引脚，
   模拟先布又封死 I2S_MCLK pin1），I²S 作业因此反复 `cluster ... no solution`。下一步需在“先 I²S 后模拟/电源”
   或全板一次作业之间取舍。
+
+---
+
+## 2026-12-16 · 布线④⑤与收尾：I²S 未布通，低速组部分完成
+
+- 空板单跑 I²S（8 网）仍失败：U5 四周 0.4–3mm 被 11 个去耦/基准电容围住，无逃线通道（日志 cluster no solution）。
+  取消作业后按已验证序列重布 analog_ref→analog_in→analog_out→pwr→usb→slow，恢复并推进到
+  **1005 tracks / 137 vias**。
+- 低速组（19 网）作业 completed，但 `No Connection` 仍有 89（86 SMD+2 TH+1 Via）——引擎“completed”不等于全连通。
+- 最终 DRC **failed / 91 = 2 条封装固有 + 89 条未连接**（按网表：GND 4/AMP_SUPPLY 6/3V3_A 5/3V3_D 5/SYS 4/…/I²S 各 2–3）。
+  制造放行 NO-GO。详见 `reports/hardware/pcb-routing-stage3-status-2026-12-16.md`。
+- 下一轮建议：给 U5 留逃线环重摆 → 重布；再处理 J3/J4 系统库封装（复制到个人库删 e23 的 BOARD_OUTLINE）。
