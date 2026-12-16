@@ -234,3 +234,16 @@
   磁盘文件已回到 9277c9a（tracks 1036 / DRC 90 的已提交基线）。
 - 结论：串行迷宫路由方向可用，但需（a）只走正交步（禁对角线）避免切角违规，(b) 通过后再应用；
   编辑器会话需稳定后再做。本地 be21448/9277c9a 仍待 push（GitHub 连接重置）。
+
+---
+
+## 2026-12-16 · 布线阶段④续4：应用正交步迷宫铜（tracks 1486/vias 174，DRC 76=2 封装固有+74 其它）
+
+- 会话问题定位：lceda-pro 残留 5 个进程导致画布未订阅（null.map）；Get-Process lceda-pro | Stop-Process -Force 后
+  open --path --headless 新会话 4ad14b64-056e-42b4-836e-e1c3c1914b10 恢复正常读回（129 器件/1036 线/147 孔/DRC 90）。
+- 	mp/maze.mjs 禁对角（只走正交步）后再跑：34 条连接布通、36 条失败；应用后
+  tracks 1486 / vias 174，DRC **76** = 2 条封装固有 + 5 Track/SMD Pad + 5 Hole/Hole + 64 未连接
+  （55 SMD + 4 TH + 4 Track + 1 Via）。未连接 88 → 64。
+- 剩余 10 条 spacing 违规（Track/SMD Pad 5 条 U1/U2 周边、Hole/Hole 5 条）待下一轮处理：多为 OVAL 焊盘 bbox 余量
+  与 via-hole 间距仍需按 pad 实际形状/孔精确建模；本轮未再冒险改写。
+- 会话：4ad14b64-056e-42b4-836e-e1c3c1914b10（headless，存活）。
