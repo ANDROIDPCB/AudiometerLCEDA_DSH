@@ -182,4 +182,4 @@ export const TESTPOINTS = {
   TP_GND2: { page: 'P5', net: 'GND', desc: 'GND' }
 };
 
-export const TP_PART = { lcsc: 'C492400', value: 'TP', desc: '测试点 2.54mm 单针' };
+export const TP_PART = { lcsc: 'C238130', value: 'TP-SMD', desc: '贴片测试点 5017（SMD，单焊盘 3.4×1.8mm）' };

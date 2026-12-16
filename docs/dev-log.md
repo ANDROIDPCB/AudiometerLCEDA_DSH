@@ -136,3 +136,20 @@
 - 路由后覆铜填充过期导致 DRC 暴涨到 1592；逐块 rebuildCopperRegion()（8 块，4 块有填充）后 DRC 降到 **133**（129 spacing + 4 未连接）。
 - 违规构成：Track/Slot Region 48、Track/Track 23、Board Outline/Track 15、Track/Via 15、Track/TH Pad 5、Via/Slot Region 5、Hole/Slot Region 5、Board Outline/TH Pad 4 等。
 - 仍不满足放行（DRC 未清零、铺铜未全部填充、无天线禁铜、无阻抗求解）。
+
+---
+
+## 2026-12-16 · 接 1072e93：487 spacing 归因、重摆、SMD 测试点、安装孔/禁铜区
+
+- `git push` 确认 origin/main = 1072e93。
+- **487 spacing 主因 = 8 块覆铜的过期填充**（480 条 Copper Region(Filled) 与焊盘/孔/板框重叠；仅 7 条是焊盘间间距）。
+  重建 8 块覆铜（4 块有填充）后原生 DRC **825 → 267**。详见 `reports/hardware/pcb-relayout-round2-2026-12-16.md`。
+- 新摆放：按真实焊盘外框 + 连通性贪心（`tmp/place_final.mjs` → `hardware/design/placements3.json`），
+  129 器件全部落位；保持框重叠 0、焊盘间距<0.30mm 0、焊盘到板边<0.30mm 0。
+  J1 开口朝左（270°）、J3/J4 开口朝下（90°）。
+- 测试点：25 个 C492400 直插 → C238130（5017 SMD）；`replace` 被符号容差拒绝，改用 remove+add；
+  原理图网表与设计源 **72/72 一致**，ERC 363 warn / 0 error。
+- 安装孔：3×NPTH Φ3.2mm（3.4,3.4）(66.6,3.4)(3.4,47.6) + 6.4mm 禁铜区；天线全层禁铜区 x48–70,y45.6–50。
+- 重建覆铜后 DRC = failed / 270 = 2 条**系统库封装固有** `Board Outline / Slot Region`（PJ-612-6A 的 e23/e16，
+  `lib_Footprint.updateDocumentSource` 返回 false，暂不能改）+ 268 条未连接（待布线）。
+- 遗留：封装固有 2 条（待用户确认换/改封装）；天线 15mm 净空无法在 70×50 满足（建议模组上移伸出板边，NOT_RUN）。

@@ -1415,8 +1415,8 @@
   {
    "key": "TP_VBUS",
    "ref": "TP1",
-   "lcsc": "C492400",
-   "value": "TP",
+   "lcsc": "C238130",
+   "value": "TP-SMD",
    "page": "P1",
    "desc": "VBUS 输入",
    "pins": {
@@ -1426,8 +1426,8 @@
   {
    "key": "TP_BAT",
    "ref": "TP2",
-   "lcsc": "C492400",
-   "value": "TP",
+   "lcsc": "C238130",
+   "value": "TP-SMD",
    "page": "P1",
    "desc": "电池电压",
    "pins": {
@@ -1437,8 +1437,8 @@
   {
    "key": "TP_SYS",
    "ref": "TP3",
-   "lcsc": "C492400",
-   "value": "TP",
+   "lcsc": "C238130",
+   "value": "TP-SMD",
    "page": "P1",
    "desc": "充电器系统输出",
    "pins": {
@@ -1448,8 +1448,8 @@
   {
    "key": "TP_3V3D",
    "ref": "TP4",
-   "lcsc": "C492400",
-   "value": "TP",
+   "lcsc": "C238130",
+   "value": "TP-SMD",
    "page": "P1",
    "desc": "数字 3.3V",
    "pins": {
@@ -1459,8 +1459,8 @@
   {
    "key": "TP_3V3A",
    "ref": "TP5",
-   "lcsc": "C492400",
-   "value": "TP",
+   "lcsc": "C238130",
+   "value": "TP-SMD",
    "page": "P1",
    "desc": "模拟 3.3V",
    "pins": {
@@ -1470,8 +1470,8 @@
   {
    "key": "TP_AMP",
    "ref": "TP6",
-   "lcsc": "C492400",
-   "value": "TP",
+   "lcsc": "C238130",
+   "value": "TP-SMD",
    "page": "P1",
    "desc": "功放供电",
    "pins": {
@@ -1481,8 +1481,8 @@
   {
    "key": "TP_AMPENL",
    "ref": "TP7",
-   "lcsc": "C492400",
-   "value": "TP",
+   "lcsc": "C238130",
+   "value": "TP-SMD",
    "page": "P4",
    "desc": "左功放使能",
    "pins": {
@@ -1492,8 +1492,8 @@
   {
    "key": "TP_AMPENR",
    "ref": "TP8",
-   "lcsc": "C492400",
-   "value": "TP",
+   "lcsc": "C238130",
+   "value": "TP-SMD",
    "page": "P4",
    "desc": "右功放使能",
    "pins": {
@@ -1503,8 +1503,8 @@
   {
    "key": "TP_HPLP",
    "ref": "TP9",
-   "lcsc": "C492400",
-   "value": "TP",
+   "lcsc": "C238130",
+   "value": "TP-SMD",
    "page": "P4",
    "desc": "左耳 VO+",
    "pins": {
@@ -1514,8 +1514,8 @@
   {
    "key": "TP_HPLN",
    "ref": "TP10",
-   "lcsc": "C492400",
-   "value": "TP",
+   "lcsc": "C238130",
+   "value": "TP-SMD",
    "page": "P4",
    "desc": "左耳 VO-",
    "pins": {
@@ -1525,8 +1525,8 @@
   {
    "key": "TP_HRPV",
    "ref": "TP11",
-   "lcsc": "C492400",
-   "value": "TP",
+   "lcsc": "C238130",
+   "value": "TP-SMD",
    "page": "P4",
    "desc": "右耳 VO+",
    "pins": {
@@ -1536,8 +1536,8 @@
   {
    "key": "TP_HRNV",
    "ref": "TP12",
-   "lcsc": "C492400",
-   "value": "TP",
+   "lcsc": "C238130",
+   "value": "TP-SMD",
    "page": "P4",
    "desc": "右耳 VO-",
    "pins": {
@@ -1547,8 +1547,8 @@
   {
    "key": "TP_EN",
    "ref": "TP13",
-   "lcsc": "C492400",
-   "value": "TP",
+   "lcsc": "C238130",
+   "value": "TP-SMD",
    "page": "P2",
    "desc": "模组 EN",
    "pins": {
@@ -1558,8 +1558,8 @@
   {
    "key": "TP_U0TX",
    "ref": "TP14",
-   "lcsc": "C492400",
-   "value": "TP",
+   "lcsc": "C238130",
+   "value": "TP-SMD",
    "page": "P2",
    "desc": "UART0 TX",
    "pins": {
@@ -1569,8 +1569,8 @@
   {
    "key": "TP_U0RX",
    "ref": "TP15",
-   "lcsc": "C492400",
-   "value": "TP",
+   "lcsc": "C238130",
+   "value": "TP-SMD",
    "page": "P2",
    "desc": "UART0 RX",
    "pins": {
@@ -1580,8 +1580,8 @@
   {
    "key": "TP_BATS",
    "ref": "TP16",
-   "lcsc": "C492400",
-   "value": "TP",
+   "lcsc": "C238130",
+   "value": "TP-SMD",
    "page": "P2",
    "desc": "电池采样预留(ADC1_CH9, V1 仅测试点)",
    "pins": {
@@ -1591,8 +1591,8 @@
   {
    "key": "TP_MCLK",
    "ref": "TP17",
-   "lcsc": "C492400",
-   "value": "TP",
+   "lcsc": "C238130",
+   "value": "TP-SMD",
    "page": "P3",
    "desc": "I2S MCLK 12.288MHz",
    "pins": {
@@ -1602,8 +1602,8 @@
   {
    "key": "TP_BCLK",
    "ref": "TP18",
-   "lcsc": "C492400",
-   "value": "TP",
+   "lcsc": "C238130",
+   "value": "TP-SMD",
    "page": "P3",
    "desc": "I2S BCLK 3.072MHz",
    "pins": {
@@ -1613,8 +1613,8 @@
   {
    "key": "TP_LRCK",
    "ref": "TP19",
-   "lcsc": "C492400",
-   "value": "TP",
+   "lcsc": "C238130",
+   "value": "TP-SMD",
    "page": "P3",
    "desc": "I2S LRCK 48kHz",
    "pins": {
@@ -1624,8 +1624,8 @@
   {
    "key": "TP_DIN",
    "ref": "TP20",
-   "lcsc": "C492400",
-   "value": "TP",
+   "lcsc": "C238130",
+   "value": "TP-SMD",
    "page": "P3",
    "desc": "I2S 数据",
    "pins": {
@@ -1635,8 +1635,8 @@
   {
    "key": "TP_DACL",
    "ref": "TP21",
-   "lcsc": "C492400",
-   "value": "TP",
+   "lcsc": "C238130",
+   "value": "TP-SMD",
    "page": "P3",
    "desc": "ES8388 LOUT1",
    "pins": {
@@ -1646,8 +1646,8 @@
   {
    "key": "TP_DACR",
    "ref": "TP22",
-   "lcsc": "C492400",
-   "value": "TP",
+   "lcsc": "C238130",
+   "value": "TP-SMD",
    "page": "P3",
    "desc": "ES8388 ROUT1",
    "pins": {
@@ -1657,8 +1657,8 @@
   {
    "key": "TP_RESP",
    "ref": "TP23",
-   "lcsc": "C492400",
-   "value": "TP",
+   "lcsc": "C238130",
+   "value": "TP-SMD",
    "page": "P5",
    "desc": "应答节点",
    "pins": {
@@ -1668,8 +1668,8 @@
   {
    "key": "TP_GND1",
    "ref": "TP24",
-   "lcsc": "C492400",
-   "value": "TP",
+   "lcsc": "C238130",
+   "value": "TP-SMD",
    "page": "P1",
    "desc": "GND",
    "pins": {
@@ -1679,8 +1679,8 @@
   {
    "key": "TP_GND2",
    "ref": "TP25",
-   "lcsc": "C492400",
-   "value": "TP",
+   "lcsc": "C238130",
+   "value": "TP-SMD",
    "page": "P5",
    "desc": "GND",
    "pins": {
