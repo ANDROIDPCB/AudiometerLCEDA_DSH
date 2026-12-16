@@ -1,2 +1,3 @@
-{"type":"DOCHEAD","ticket":327}||{"docType":"PANEL","client":"edc2a9c82e23118a","uuid":"89082fccc547a4d1","updateTime":1797348650453,"version":"1797348650453","editVersion":"4.1.128","user":{}}|
-{"type":"META","ticket":327,"id":"META"}||{"title":"Panel1","zIndex":null}
+{"type":"DOCHEAD","ticket":327}||{"docType":"PANEL","client":"6742a9d05dadf9fe","uuid":"89082fccc547a4d1","updateTime":1797390834664,"version":"1797390834664","editVersion":"4.1.128","user":{}}|
+{"type":"META","ticket":327,"id":"META"}||{"title":"Panel1","zIndex":null}|
+{"type":"CANVAS","ticket":96483,"id":"CANVAS"}||{"material":"acrylic","thickness":"0.8mm","print":"Bottom Side","craft":"Transparent","desc":"","coverColor":"white","width":"393mm","height":"579mm","originX":0,"originY":0,"orderWidth":"579mm","orderHeight":""}
