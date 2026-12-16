@@ -153,3 +153,14 @@
 - 重建覆铜后 DRC = failed / 270 = 2 条**系统库封装固有** `Board Outline / Slot Region`（PJ-612-6A 的 e23/e16，
   `lib_Footprint.updateDocumentSource` 返回 false，暂不能改）+ 268 条未连接（待布线）。
 - 遗留：封装固有 2 条（待用户确认换/改封装）；天线 15mm 净空无法在 70×50 满足（建议模组上移伸出板边，NOT_RUN）。
+
+---
+
+## 2026-12-16 · 四层规则集 + 布线①电源
+
+- 规则集：`overwriteCurrentRuleConfiguration` 成功（当前显示“自定义配置”，存为 `Audiometer-4L-JLC04161H-7628-1oz`）：
+  加入内层 0.5oz 间距（Track-Track 0.089）与线宽规则、via 默认 0.30/0.65；详见 `reports/hardware/pcb-ruleset-2026-12-16.md`。
+- 极速引擎实测盲区：忽略 U1 多边形裸露焊盘、J1 GND 多边形焊盘、J1 封装内定位孔 FILL、J3/J4 沉板槽 FILL。
+  已加 NO_WIRES 区域（`KEEP_U1_EP_PAD`、`KEEP_J1_GND_*_R270`、`KEEP_J1_LOCATE_HOLE_1/2`、`KEEP_J3/J4_SLOT_REGION`）规避。
+- 电源组 19 网布通：588 tracks / 84 vias；重建 8 块覆铜；DRC 181 = 2（封装固有）+ 179（未连接）。
+  电源网络本身 0 spacing 违规。详见 `reports/hardware/pcb-routing-stage1-power-2026-12-16.md`。
