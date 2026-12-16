@@ -190,3 +190,16 @@
 - 最终 DRC **failed / 91 = 2 条封装固有 + 89 条未连接**（按网表：GND 4/AMP_SUPPLY 6/3V3_A 5/3V3_D 5/SYS 4/…/I²S 各 2–3）。
   制造放行 NO-GO。详见 `reports/hardware/pcb-routing-stage3-status-2026-12-16.md`。
 - 下一轮建议：给 U5 留逃线环重摆 → 重布；再处理 J3/J4 系统库封装（复制到个人库删 e23 的 BOARD_OUTLINE）。
+
+---
+
+## 2026-12-16 · 布线阶段④续：U5 逃线环返工（DRC 90 = 2 封装固有 + 88 未连接）
+
+- 探明 U5 pin1/2/3/5/6/7（底排）、pin10-12（右列）、pin16/17/19/20（顶排）、pin27/28（左列）被
+  C17/C18/C19/R19/R20/C20/C26/TP17-19 围死（0.4–3mm）。
+- `tmp/replace_ring.mjs` 把这 10 件就近外移并保证保持框不进 U5 中心 3.9mm 方块（留 ≥1.3mm 逃线环）；
+  清线后重跑 analog_ref→analog_in→analog_out→pwr→usb→slow。
+- I²S 仍卡：两次（带/不带 class.layers）都停在 `0.4 grid ... nets 72` 的 20%，取消后重跑 6 组恢复。
+- 结果：tracks 1036 / vias 147；DRC 90 = 2 条封装固有 + 88 未连接；其余 spacing 违规 0。
+  详见 `reports/hardware/pcb-routing-stage4-escring-2026-12-16.md`。
+- 结论：引擎对 I²S 求解失败，下一轮改为对 I²S 8 条 2 端短链做脚本化手工布线，或改用常规引擎试单组。
